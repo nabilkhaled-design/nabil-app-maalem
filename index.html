@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معلم — منصة العمال اليدويين</title>
+<meta name="description" content="معلم: منصة للعمال اليدويين في المغرب. قلّب على سباك، كهربائي، صباغ، معلم بناء ونجار حسب المدينة، وعيّط ليه مباشرة.">
+<meta name="theme-color" content="#f4f3ef">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="معلم">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brandrow">
+    <div class="brand">
+      <div class="brandtext">
+        <h1 id="appName">معلم</h1>
+        <p id="appTag" class="tag">منصة العمال اليدويين</p>
+      </div>
+    </div>
+    <button id="langBtn" class="btn btn-quiet btn-lang" type="button" aria-label="Français">FR</button>
+  </div>
+
+  <nav class="tabs" aria-label="الأقسام">
+    <button id="tabClients" class="tab is-on" type="button" aria-selected="true">أبحث عن عامل</button>
+    <button id="tabWorkers" class="tab" type="button" aria-selected="false">أنا عامل</button>
+  </nav>
+</header>
+
+<main>
+  <p class="demo-banner" id="demoBanner" role="note">
+    نسخة تجريبية: البطاقات هنا نماذج من تأليفنا وأرقام الهاتف غير حقيقية.
+  </p>
+
+  <!-- CLIENT VIEW -->
+  <section id="viewClients" aria-labelledby="tabClients">
+    <div class="filters">
+      <label class="field">
+        <span id="lblTrade">المهنة</span>
+        <select id="fTrade"></select>
+      </label>
+      <label class="field">
+        <span id="lblTown">المدينة</span>
+        <select id="fTown"></select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="fEmergency">
+        <span id="lblEmergency">يقبل خدمة الطوارئ فقط</span>
+      </label>
+    </div>
+
+    <p id="count" class="count" aria-live="polite"></p>
+    <div id="list" class="list"></div>
+    <p id="empty" class="empty" hidden></p>
+  </section>
+
+  <!-- WORKER VIEW -->
+  <section id="viewWorkers" hidden aria-labelledby="tabWorkers">
+    <div class="panel">
+      <h2 id="formTitle">زيد بطاقتك</h2>
+      <p class="hint" id="deviceNote">البطاقة كتتسجل غير فهاد الجهاز. ما كايناش قاعدة بيانات في هاد النسخة.</p>
+      <form id="wForm" novalidate>
+        <label class="field">
+          <span id="lblName">الاسم الكامل</span>
+          <input id="wName" name="name" type="text" autocomplete="name" maxlength="60" required>
+        </label>
+        <label class="field">
+          <span id="lblPhone">رقم الهاتف</span>
+          <input id="wPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="06 12 34 56 78" maxlength="20" required>
+        </label>
+        <div class="row">
+          <label class="field">
+            <span id="lblTrade2">المهنة</span>
+            <select id="wTrade" name="trade" required></select>
+          </label>
+          <label class="field">
+            <span id="lblTown2">المدينة</span>
+            <select id="wTown" name="town" required></select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">
+            <span id="lblYears">سنوات الخبرة</span>
+            <input id="wYears" name="years" type="number" inputmode="numeric" min="0" max="70" step="1" value="0">
+          </label>
+          <label class="field">
+            <span id="lblArea">المنطقة اللي كتخدم فيها</span>
+            <input id="wArea" name="area" type="text" maxlength="80" placeholder="حمرية، مرجان…">
+          </label>
+        </div>
+        <label class="field">
+          <span id="lblNote">كلمة قصيرة على الخدمة</span>
+          <textarea id="wNote" name="note" rows="3" maxlength="160"></textarea>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="wEmergency" name="emergency">
+          <span id="lblEmergency2">كنقبل خدمة الطوارئ</span>
+        </label>
+        <p id="formError" class="error" hidden></p>
+        <div class="formactions">
+          <button id="saveBtn" class="btn btn-solid" type="submit">سجّل البطاقة</button>
+          <button id="cancelBtn" class="btn btn-quiet" type="button" hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+    </div>
+
+    <h2 class="sectionh" id="myTitle">بطاقاتي فهاد الجهاز</h2>
+    <p id="savedMsg" class="saved" hidden></p>
+    <div id="myList" class="list"></div>
+    <p id="myEmpty" class="empty">ما عندكش بطاقة مسجلة فهاد الجهاز.</p>
+  </section>
+</main>
+
+<footer>
+  <p id="footerLine">معلم — نسخة أولى للعرض. البيانات تجريبية.</p>
+</footer>
+
+<dialog id="cardDlg" class="sheet">
+  <div id="dlgBody"></div>
+  <button id="dlgClose" class="btn btn-quiet" type="button">سدّ</button>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
