@@ -1,5 +1,5 @@
 /* Maalem v1 service worker — offline cache for the app shell. */
-var CACHE = 'maalem-v5';
+var CACHE = 'maalem-v6';
 var ASSETS = [
   './',
   './index.html',
